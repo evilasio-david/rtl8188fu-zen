@@ -1746,7 +1746,7 @@ phydm_fw_trace_handler(
 	c2h_seq = (buf_0 & 0xf0) >> 4;
 	/*ODM_RT_TRACE(pDM_Odm, ODM_FW_DEBUG_TRACE,ODM_DBG_LOUD,("[FW debug message] freg_num = (( %d )), c2h_seq = (( %d ))\n", freg_num,c2h_seq ));*/
 
-	/*strncpy(debug_trace_11byte,&CmdBuf[1],(CmdLen-1));*/
+	/*strscpy(debug_trace_11byte,&CmdBuf[1],(CmdLen-1));*/
 	/*debug_trace_11byte[CmdLen-1] = '\0';*/
 	/*ODM_RT_TRACE(pDM_Odm, ODM_FW_DEBUG_TRACE,ODM_DBG_LOUD,("[FW debug message] %s\n", debug_trace_11byte));*/
 	/*ODM_RT_TRACE(pDM_Odm, ODM_FW_DEBUG_TRACE,ODM_DBG_LOUD,("[FW debug message] CmdLen = (( %d ))\n", CmdLen));*/
@@ -1770,7 +1770,7 @@ phydm_fw_trace_handler(
 		return;
 	}
 
-	strncpy((char *)&(pDM_Odm->fw_debug_trace[pDM_Odm->c2h_cmd_start]), (char *)&CmdBuf[1], (CmdLen-1));
+	strscpy((char *)&(pDM_Odm->fw_debug_trace[pDM_Odm->c2h_cmd_start]), (char *)&CmdBuf[1], (CmdLen-1));
 	pDM_Odm->c2h_cmd_start += (CmdLen - 1);
 	pDM_Odm->fw_buff_is_enpty = FALSE;	
 	
